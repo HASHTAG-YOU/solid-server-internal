@@ -1,0 +1,11 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: %pvc_name%
+spec:
+  volumeName: %pv_name%
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: %size%

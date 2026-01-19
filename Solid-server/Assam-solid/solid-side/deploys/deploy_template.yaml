@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: %student_id%
+  labels:
+    app: %service_name%
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: %service_name%
+  template:
+    metadata:
+      labels:
+        app: %service_name%
+    spec:
+      containers:
+      - name: %service_name%
+        image: %docker_image%
+        resources:
+          limits:
+            memory: %memory_limit%
+            cpu : %cpu_core_limit%
+        securityContext:
+        command: ["/bin/bash", "-c", "service ssh restart ; while true; do sleep 30; done;"]
+        ports:
+        - containerPort: 22
+          name: %student_id%
+          protocol: TCP
+        volumeMounts:
+        - mountPath: /home/solid
+          name: main-volume
+        - mountPath: /shared
+          name: nas1-shared
+      volumes:
+      - name: main-volume
+        persistentVolumeClaim:
+          claimName: %volume_claim_name%
+      - name: nas1-shared
+        persistentVolumeClaim:
+          claimName: k8s-mse-pvc-shared
+

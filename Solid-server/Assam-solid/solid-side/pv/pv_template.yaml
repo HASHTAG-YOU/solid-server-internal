@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: %pv_name%
+  annotations:
+spec:
+  capacity:
+    storage: %size%
+  persistentVolumeReclaimPolicy: Retain
+  accessModes:
+  - ReadWriteOnce
+  nfs:
+    server: %ip%
+    path: %mount_path% 
